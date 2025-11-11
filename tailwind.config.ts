@@ -10,11 +10,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['Verdana', 'sans-serif'],
+        headline: ['Verdana', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
+        ribbon: {
+          blue: '#154273',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

@@ -1,0 +1,49 @@
+"use client";
+
+import { cn } from "@/lib/utils";
+import Link from "next/link";
+
+const pages = [
+  { no: 1, name: "Introduction" },
+  { no: 2, name: "Energy Generation" },
+  { no: 3, name: "Electrolysis" },
+  { no: 4, name: "H₂ Storage" },
+  { no: 5, name: "H₂ Consumers" },
+  { no: 6, name: "Expenditures" },
+  { no: 7, name: "Subsidies" },
+  { no: 8, name: "Analysis" },
+  { no: 9, name: "Summary" },
+];
+
+export function PageNavigator({ currentPage = 5 }: { currentPage?: number }) {
+  return (
+    <nav className="bg-white border-b border-gray-200 sticky top-0 z-40">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-center items-center h-16">
+          <div className="flex items-center space-x-1 sm:space-x-2" role="navigation" aria-label="Quickscan Pages">
+            {pages.map((page, index) => (
+              <div key={page.no} className="flex items-center">
+                <Link
+                  href="#"
+                  className={cn(
+                    "flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+                    currentPage === page.no
+                      ? "bg-primary text-primary-foreground scale-110 shadow-lg"
+                      : "bg-gray-200 text-gray-500 hover:bg-primary/20 hover:text-foreground"
+                  )}
+                  aria-current={currentPage === page.no ? "page" : undefined}
+                  aria-label={`Go to page ${page.no}: ${page.name}`}
+                >
+                  {page.no}
+                </Link>
+                {index < pages.length - 1 && (
+                  <div className="hidden sm:block w-4 md:w-6 h-0.5 bg-gray-200 mx-1 md:mx-2"></div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}

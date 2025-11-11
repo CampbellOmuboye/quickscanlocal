@@ -1,3 +1,15 @@
+import { PageHeader } from "@/components/page-header";
+import { PageNavigator } from "@/components/page-navigator";
+import { H2Consumers } from "@/components/h2-consumers";
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="min-h-screen bg-background">
+      <PageHeader />
+      <PageNavigator currentPage={5} />
+      <main>
+        <H2Consumers />
+      </main>
+    </div>
+  );
 }
