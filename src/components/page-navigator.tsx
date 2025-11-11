@@ -23,7 +23,7 @@ export function PageNavigator({ currentPage = 5 }: { currentPage?: number }) {
           <div className="flex items-start space-x-1 sm:space-x-2" role="navigation" aria-label="Quickscan Pages">
             {pages.map((page, index) => (
               <div key={page.no} className="flex items-center">
-                <div className="flex flex-col items-center text-center w-16">
+                <div className="flex flex-col items-center text-center w-24">
                   <Link
                     href="#"
                     className={cn(
@@ -38,7 +38,7 @@ export function PageNavigator({ currentPage = 5 }: { currentPage?: number }) {
                     {page.no}
                   </Link>
                   <span className={cn(
-                    "mt-2 text-xs font-medium w-full truncate",
+                    "mt-2 text-xs font-medium w-full",
                     currentPage === page.no ? 'text-primary' : 'text-gray-500'
                   )}>
                     {page.name}
