@@ -7,11 +7,33 @@ import { NaturalGasProfile } from "./natural-gas-profile";
 import { GrayHydrogenProfile } from "./gray-hydrogen-profile";
 import { H2MoleculeIcon } from "./icons/h2-molecule-icon";
 import { Flame } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 type ProfileType = "Natural Gas" | "Gray Hydrogen";
 
+const translations = {
+  en: {
+    title: "Hydrogen Consumers",
+    subtitle: "Select your consumer profile and enter or adjust basic energy usage data.",
+    naturalGas: "Natural Gas",
+    naturalGasDesc: "For industrial/residential gas usage.",
+    grayHydrogen: "Gray Hydrogen",
+    grayHydrogenDesc: "For industrial feedstock usage.",
+  },
+  nl: {
+    title: "Waterstofverbruikers",
+    subtitle: "Selecteer uw verbruikersprofiel en voer basisgegevens over energieverbruik in of pas deze aan.",
+    naturalGas: "Aardgas",
+    naturalGasDesc: "Voor industrieel/residentieel gasverbruik.",
+    grayHydrogen: "Grijze Waterstof",
+    grayHydrogenDesc: "Voor industrieel grondstofverbruik.",
+  }
+}
+
 export function H2Consumers() {
   const [selectedProfile, setSelectedProfile] = useState<ProfileType>("Natural Gas");
+  const { language } = useLanguage();
+  const t = translations[language];
 
   const renderProfile = () => {
     switch(selectedProfile) {
@@ -28,10 +50,10 @@ export function H2Consumers() {
     <div className="w-full max-w-4xl mx-auto py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-10">
         <h2 className="text-3xl font-bold tracking-tight text-foreground">
-          Hydrogen Consumers
+          {t.title}
         </h2>
         <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-          Select your consumer profile and enter or adjust basic energy usage data.
+          {t.subtitle}
         </p>
       </div>
 
@@ -49,11 +71,11 @@ export function H2Consumers() {
           tabIndex={0}
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-base font-medium">Natural Gas</CardTitle>
+            <CardTitle className="text-base font-medium">{t.naturalGas}</CardTitle>
             <Flame className="w-6 h-6 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-xs text-muted-foreground">For industrial/residential gas usage.</p>
+            <p className="text-xs text-muted-foreground">{t.naturalGasDesc}</p>
           </CardContent>
         </Card>
         
@@ -70,11 +92,11 @@ export function H2Consumers() {
           tabIndex={0}
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-base font-medium">Gray Hydrogen</CardTitle>
+            <CardTitle className="text-base font-medium">{t.grayHydrogen}</CardTitle>
             <H2MoleculeIcon className="w-6 h-6 text-primary" />
           </CardHeader>
           <CardContent>
-            <p className="text-xs text-muted-foreground">For industrial feedstock usage.</p>
+            <p className="text-xs text-muted-foreground">{t.grayHydrogenDesc}</p>
           </CardContent>
         </Card>
       </div>

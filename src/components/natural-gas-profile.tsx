@@ -11,6 +11,36 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { NG_LHV, CONVERSION_FACTOR } from "@/lib/constants";
+import { useLanguage } from "@/contexts/language-context";
+
+const translations = {
+  en: {
+    consumerName: "Consumer Name",
+    usage: "Usage",
+    usageUnit: "Nm³/year",
+    inEnergy: "in energy:",
+    energyUnit: "MWh/year",
+    replacementGoal: "Replacement Goal",
+    replacementPlaceholder: "e.g. 50",
+    heatUsageTitle: "Heat usage for space heating",
+    heatUsageLabel: "Usage",
+    heatTypeLabel: "Heat type",
+    selectHeatType: "Select heat type",
+  },
+  nl: {
+    consumerName: "Naam consument",
+    usage: "Verbruik",
+    usageUnit: "Nm³/jaar",
+    inEnergy: "in energie:",
+    energyUnit: "MWh/jaar",
+    replacementGoal: "Vervangingsdoel",
+    replacementPlaceholder: "bijv. 50",
+    heatUsageTitle: "Warmteverbruik voor ruimteverwarming",
+    heatUsageLabel: "Verbruik",
+    heatTypeLabel: "Soort warmte",
+    selectHeatType: "Selecteer warmtetype",
+  }
+}
 
 export function NaturalGasProfile() {
   const [consumerName, setConsumerName] = useState("Consumer 1");
@@ -18,6 +48,9 @@ export function NaturalGasProfile() {
   const [replacementGoal, setReplacementGoal] = useState<number | string>("");
   const [heatUsage, setHeatUsage] = useState<number | string>(1800);
   const [heatType, setHeatType] = useState("LT");
+
+  const { language } = useLanguage();
+  const t = translations[language];
 
   const numericUsage = Number(usage);
 
@@ -45,7 +78,7 @@ export function NaturalGasProfile() {
     <div className="space-y-6 text-sm">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label htmlFor="consumer-name">Consumer Name</Label>
+          <Label htmlFor="consumer-name">{t.consumerName}</Label>
           <Input
             id="consumer-name"
             value={consumerName}
@@ -53,7 +86,7 @@ export function NaturalGasProfile() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="usage">Usage</Label>
+          <Label htmlFor="usage">{t.usage}</Label>
           <div className="relative">
             <Input
               id="usage"
@@ -63,7 +96,7 @@ export function NaturalGasProfile() {
               className="pr-24"
             />
             <span className="absolute inset-y-0 right-3 flex items-center text-muted-foreground text-xs">
-              Nm³/year
+              {t.usageUnit}
             </span>
           </div>
         </div>
@@ -71,19 +104,19 @@ export function NaturalGasProfile() {
       
       <div className="p-4 bg-muted/50 rounded-md border">
           <p className="font-medium text-center">
-            in energy: <span className="text-primary font-bold">{energyEquivalent.toLocaleString("en-US", { maximumFractionDigits: 0 })}</span> MWh/year
+            {t.inEnergy} <span className="text-primary font-bold">{energyEquivalent.toLocaleString("en-US", { maximumFractionDigits: 0 })}</span> {t.energyUnit}
           </p>
       </div>
 
       <div className="space-y-2">
-          <Label htmlFor="replacement-goal">Replacement Goal</Label>
+          <Label htmlFor="replacement-goal">{t.replacementGoal}</Label>
           <div className="relative">
             <Input
               id="replacement-goal"
               type="number"
               value={replacementGoal}
               onChange={(e) => setReplacementGoal(e.target.value)}
-              placeholder="e.g. 50"
+              placeholder={t.replacementPlaceholder}
               className="pr-10"
             />
             <span className="absolute inset-y-0 right-3 flex items-center text-muted-foreground">
@@ -93,10 +126,10 @@ export function NaturalGasProfile() {
       </div>
 
       <div className="space-y-4 pt-4 border-t">
-        <h3 className="font-semibold text-base">Heat usage for space heating</h3>
+        <h3 className="font-semibold text-base">{t.heatUsageTitle}</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <Label htmlFor="heat-usage">Usage</Label>
+            <Label htmlFor="heat-usage">{t.heatUsageLabel}</Label>
             <div className="relative">
               <Input
                 id="heat-usage"
@@ -106,15 +139,15 @@ export function NaturalGasProfile() {
                 className="pr-24"
               />
               <span className="absolute inset-y-0 right-3 flex items-center text-muted-foreground text-xs">
-                MWh/year
+                {t.energyUnit}
               </span>
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="heat-type">Heat type</Label>
+            <Label htmlFor="heat-type">{t.heatTypeLabel}</Label>
             <Select value={heatType} onValueChange={setHeatType}>
               <SelectTrigger id="heat-type">
-                <SelectValue placeholder="Select heat type" />
+                <SelectValue placeholder={t.selectHeatType} />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="ZLT">ZLT: 15–30°C</SelectItem>
