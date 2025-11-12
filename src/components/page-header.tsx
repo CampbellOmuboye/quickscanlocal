@@ -1,4 +1,16 @@
+"use client";
+
+import { useLanguage } from "@/contexts/language-context";
+import { Button } from "./ui/button";
+
+const titles = {
+  en: "Hydrogen Hub Quickscan",
+  nl: "Waterstof Hub Quickscan"
+};
+
 export function PageHeader() {
+  const { language, toggleLanguage } = useLanguage();
+
   return (
     <header className="bg-ribbon-blue text-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -9,8 +21,11 @@ export function PageHeader() {
                 RVO
               </span>
             </div>
-            <h1 className="text-2xl font-semibold">Hydrogen Hub Quickscan</h1>
+            <h1 className="text-2xl font-semibold">{titles[language]}</h1>
           </div>
+          <Button onClick={toggleLanguage} variant="ghost" className="text-white hover:bg-white/10 hover:text-white">
+            {language === 'en' ? 'NL' : 'EN'}
+          </Button>
         </div>
       </div>
     </header>

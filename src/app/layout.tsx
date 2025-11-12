@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { LanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
   title: "Hydrogen Hub Quickscan",
@@ -20,7 +21,9 @@ export default function RootLayout({
         {/* Verdana is a web-safe font, no specific Google Font link is needed. */}
       </head>
       <body className="font-body text-sm antialiased">
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
         <Toaster />
       </body>
     </html>
