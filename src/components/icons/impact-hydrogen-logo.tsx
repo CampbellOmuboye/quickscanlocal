@@ -13,7 +13,7 @@ export function ImpactHydrogenLogo(props: SVGProps<SVGSVGElement>) {
       >
         <circle cx="20" cy="20" r="15" stroke="hsl(var(--primary))" strokeWidth="2" />
         <circle cx="20" cy="20" r="4" fill="hsl(var(--accent))" />
-        <circle cx="20" cy="5" r="3" fill="hsl(var(--accent))" />
+        <circle cx="5" cy="20" r="3" fill="hsl(var(--accent))" />
       </svg>
       <div className="flex flex-col leading-tight">
         <span className="font-bold text-foreground text-lg uppercase">Impact</span>
