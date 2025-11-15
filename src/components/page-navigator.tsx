@@ -40,7 +40,7 @@ export function PageNavigator({ currentPage = 5 }: { currentPage?: number }) {
           <div className="flex items-start space-x-1 sm:space-x-2" role="navigation" aria-label="Quickscan Pages">
             {currentPages.map((page, index) => (
               <div key={page.no} className="flex items-center">
-                <div className="flex flex-col items-center text-center w-24">
+                <div className="flex flex-col items-center text-center w-auto min-w-24">
                   <Link
                     href="#"
                     className={cn(

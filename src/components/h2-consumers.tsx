@@ -72,7 +72,7 @@ export function H2Consumers() {
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-base font-medium">{t.naturalGas}</CardTitle>
-            <Flame className="w-6 h-6 text-primary" />
+            <Flame className="w-6 h-6 text-accent" />
           </CardHeader>
           <CardContent>
             <p className="text-xs text-muted-foreground">{t.naturalGasDesc}</p>
@@ -93,7 +93,7 @@ export function H2Consumers() {
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-base font-medium">{t.grayHydrogen}</CardTitle>
-            <H2MoleculeIcon className="w-6 h-6 text-primary" />
+            <H2MoleculeIcon className="w-6 h-6 text-accent" />
           </CardHeader>
           <CardContent>
             <p className="text-xs text-muted-foreground">{t.grayHydrogenDesc}</p>
