@@ -1,50 +1,56 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { NaturalGasProfile } from "./natural-gas-profile";
-import { GrayHydrogenProfile } from "./gray-hydrogen-profile";
-import { H2MoleculeIcon } from "./icons/h2-molecule-icon";
-import { Flame } from "lucide-react";
+import { Accordion } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { PlusCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/language-context";
+import { ConsumerAccordion } from "./consumer-accordion";
 
-type ProfileType = "Natural Gas" | "Gray Hydrogen";
+export type ProfileType = "Natural Gas" | "Gray Hydrogen";
+
+export interface Consumer {
+  id: number;
+  name: string;
+  profile: ProfileType | null;
+}
 
 const translations = {
   en: {
     title: "Hydrogen Consumers",
-    subtitle: "Select your consumer profile and enter or adjust basic energy usage data.",
-    naturalGas: "Natural Gas",
-    naturalGasDesc: "For industrial/residential gas usage.",
-    grayHydrogen: "Gray Hydrogen",
-    grayHydrogenDesc: "For industrial feedstock usage.",
+    subtitle: "Add up to 3 consumer profiles and enter or adjust basic energy usage data.",
+    addConsumer: "Add Consumer",
   },
   nl: {
     title: "Waterstofverbruikers",
-    subtitle: "Selecteer uw verbruikersprofiel en voer basisgegevens over energieverbruik in of pas deze aan.",
-    naturalGas: "Aardgas",
-    naturalGasDesc: "Voor industrieel/residentieel gasverbruik.",
-    grayHydrogen: "Grijze Waterstof",
-    grayHydrogenDesc: "Voor industrieel grondstofverbruik.",
+    subtitle: "Voeg maximaal 3 verbruikersprofielen toe en voer basisgegevens over energieverbruik in of pas deze aan.",
+    addConsumer: "Verbruiker toevoegen",
   }
 }
 
 export function H2Consumers() {
-  const [selectedProfile, setSelectedProfile] = useState<ProfileType>("Natural Gas");
   const { language } = useLanguage();
   const t = translations[language];
+  const [consumers, setConsumers] = useState<Consumer[]>([
+    { id: 1, name: "Consumer 1", profile: "Natural Gas" }
+  ]);
 
-  const renderProfile = () => {
-    switch(selectedProfile) {
-      case "Natural Gas":
-        return <NaturalGasProfile />;
-      case "Gray Hydrogen":
-        return <GrayHydrogenProfile />;
-      default:
-        return null;
+  const addConsumer = () => {
+    if (consumers.length < 3) {
+      setConsumers(prev => [
+        ...prev,
+        { id: prev.length + 1, name: `Consumer ${prev.length + 1}`, profile: null }
+      ]);
     }
-  }
+  };
+
+  const updateConsumerProfile = (id: number, profile: ProfileType) => {
+    setConsumers(prev => prev.map(c => c.id === id ? { ...c, profile } : c));
+  };
+  
+  const handleNameChange = (id: number, newName: string) => {
+    setConsumers(prev => prev.map(c => c.id === id ? { ...c, name: newName } : c));
+  };
 
   return (
     <div className="w-full max-w-4xl mx-auto py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
@@ -57,55 +63,25 @@ export function H2Consumers() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-        <Card
-          className={cn(
-            "cursor-pointer transition-all duration-300 transform hover:scale-105",
-            selectedProfile === "Natural Gas"
-              ? "border-primary ring-2 ring-primary shadow-lg"
-              : "border-border hover:border-primary/50"
-          )}
-          onClick={() => setSelectedProfile("Natural Gas")}
-          role="radio"
-          aria-checked={selectedProfile === "Natural Gas"}
-          tabIndex={0}
-        >
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-base font-medium">{t.naturalGas}</CardTitle>
-            <Flame className="w-6 h-6 text-accent" />
-          </CardHeader>
-          <CardContent>
-            <p className="text-xs text-muted-foreground">{t.naturalGasDesc}</p>
-          </CardContent>
-        </Card>
-        
-        <Card
-          className={cn(
-            "cursor-pointer transition-all duration-300 transform hover:scale-105",
-            selectedProfile === "Gray Hydrogen"
-              ? "border-primary ring-2 ring-primary shadow-lg"
-              : "border-border hover:border-primary/50"
-          )}
-          onClick={() => setSelectedProfile("Gray Hydrogen")}
-          role="radio"
-          aria-checked={selectedProfile === "Gray Hydrogen"}
-          tabIndex={0}
-        >
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-base font-medium">{t.grayHydrogen}</CardTitle>
-            <H2MoleculeIcon className="w-6 h-6 text-accent" />
-          </CardHeader>
-          <CardContent>
-            <p className="text-xs text-muted-foreground">{t.grayHydrogenDesc}</p>
-          </CardContent>
-        </Card>
-      </div>
+      <Accordion type="multiple" defaultValue={["consumer-1"]} className="space-y-4">
+        {consumers.map((consumer) => (
+          <ConsumerAccordion
+            key={consumer.id}
+            consumer={consumer}
+            onProfileChange={updateConsumerProfile}
+            onNameChange={handleNameChange}
+          />
+        ))}
+      </Accordion>
 
-      <Card className="p-6 sm:p-8 shadow-sm">
-        <div className="animate-in fade-in duration-500">
-         {renderProfile()}
+      {consumers.length < 3 && (
+        <div className="mt-6 flex justify-center">
+          <Button onClick={addConsumer}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            {t.addConsumer}
+          </Button>
         </div>
-      </Card>
+      )}
     </div>
   );
 }
