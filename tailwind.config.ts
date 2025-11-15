@@ -15,9 +15,6 @@ export default {
         code: ['monospace'],
       },
       colors: {
-        ribbon: {
-          blue: '#154273',
-        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
