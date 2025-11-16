@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { NG_LHV, CONVERSION_FACTOR } from "@/lib/constants";
 import { useLanguage } from "@/contexts/language-context";
 
@@ -25,6 +26,12 @@ const translations = {
     heatUsageLabel: "Usage",
     heatTypeLabel: "Heat type",
     selectHeatType: "Select heat type",
+    oxygenTitle: "Oxygen",
+    oxygenNeed: "Oxygen need",
+    yes: "Yes",
+    no: "No",
+    oxygenUsage: "Usage",
+    oxygenUsageUnit: "ton/year",
   },
   nl: {
     usage: "Verbruik",
@@ -37,6 +44,12 @@ const translations = {
     heatUsageLabel: "Verbruik",
     heatTypeLabel: "Soort warmte",
     selectHeatType: "Selecteer warmtetype",
+    oxygenTitle: "Zuurstof",
+    oxygenNeed: "Zuurstofbehoefte",
+    yes: "Ja",
+    no: "Nee",
+    oxygenUsage: "Verbruik",
+    oxygenUsageUnit: "ton/jaar",
   }
 }
 
@@ -44,12 +57,13 @@ interface NaturalGasProfileProps {
   consumerName: string;
 }
 
-
 export function NaturalGasProfile({ consumerName }: NaturalGasProfileProps) {
   const [usage, setUsage] = useState<number | string>(2000000);
   const [replacementGoal, setReplacementGoal] = useState<number | string>("");
   const [heatUsage, setHeatUsage] = useState<number | string>(1800);
   const [heatType, setHeatType] = useState("LT");
+  const [oxygenNeed, setOxygenNeed] = useState("no");
+  const [oxygenUsage, setOxygenUsage] = useState<number | string>(100);
 
   const { language } = useLanguage();
   const t = translations[language];
@@ -71,10 +85,12 @@ export function NaturalGasProfile({ consumerName }: NaturalGasProfileProps) {
       replacement_goal_percent: replacementGoal === "" ? null : Number(replacementGoal),
       heat_usage_mwh_per_year: Number(heatUsage),
       heat_type: heatType,
+      oxygen_need: oxygenNeed === "yes",
+      oxygen_usage_ton_per_year: oxygenNeed === "yes" ? Number(oxygenUsage) : null
     };
     // This console log demonstrates the state output as requested.
     console.log(`State for ${consumerName}:`, JSON.stringify(state, null, 2));
-  }, [consumerName, numericUsage, energyEquivalent, replacementGoal, heatUsage, heatType]);
+  }, [consumerName, numericUsage, energyEquivalent, replacementGoal, heatUsage, heatType, oxygenNeed, oxygenUsage]);
 
   return (
     <div className="space-y-6 text-sm">
@@ -154,6 +170,41 @@ export function NaturalGasProfile({ consumerName }: NaturalGasProfileProps) {
           </div>
         </div>
       </div>
+
+      <div className="space-y-4 pt-4 border-t">
+        <h3 className="font-semibold text-base">{t.oxygenTitle}</h3>
+        <div className="space-y-2">
+          <Label>{t.oxygenNeed}</Label>
+          <RadioGroup value={oxygenNeed} onValueChange={setOxygenNeed} className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="yes" id={`oxygen-yes-${consumerName}`} />
+              <Label htmlFor={`oxygen-yes-${consumerName}`}>{t.yes}</Label>
+            </div>
+            <div className="flex items-center space-x-2">
+              <RadioGroupItem value="no" id={`oxygen-no-${consumerName}`} />
+              <Label htmlFor={`oxygen-no-${consumerName}`}>{t.no}</Label>
+            </div>
+          </RadioGroup>
+        </div>
+        {oxygenNeed === 'yes' && (
+          <div className="space-y-2">
+            <Label htmlFor={`oxygen-usage-${consumerName}`}>{t.oxygenUsage}</Label>
+            <div className="relative">
+              <Input
+                id={`oxygen-usage-${consumerName}`}
+                type="number"
+                value={oxygenUsage}
+                onChange={(e) => setOxygenUsage(e.target.value)}
+                className="pr-24"
+              />
+              <span className="absolute inset-y-0 right-3 flex items-center text-muted-foreground text-xs">
+                {t.oxygenUsageUnit}
+              </span>
+            </div>
+          </div>
+        )}
+      </div>
+
     </div>
   );
 }

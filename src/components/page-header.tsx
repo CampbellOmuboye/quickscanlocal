@@ -3,11 +3,17 @@
 import { useLanguage } from "@/contexts/language-context";
 import { Button } from "./ui/button";
 import { ImpactHydrogenLogo } from "./icons/impact-hydrogen-logo";
+import { Globe } from "lucide-react";
 
 const titles = {
   en: "Hydrogen Hub Quickscan",
   nl: "Waterstof Hub Quickscan"
 };
+
+const buttonText = {
+  en: "Change Language",
+  nl: "Taal wijzigen"
+}
 
 export function PageHeader() {
   const { language, toggleLanguage } = useLanguage();
@@ -22,7 +28,8 @@ export function PageHeader() {
           <div className="flex items-center space-x-6">
             <ImpactHydrogenLogo />
             <Button onClick={toggleLanguage} variant="outline" className="font-bold">
-              {language === 'en' ? 'NL' : 'EN'}
+              <Globe className="mr-2 h-4 w-4" />
+              {buttonText[language]}
             </Button>
           </div>
         </div>
