@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { NG_LHV, CONVERSION_FACTOR } from "@/lib/constants";
+import { ASSUMPTIONS, CONVERSION_FACTOR } from "@/lib/constants";
 import { useLanguage } from "@/contexts/language-context";
 
 const translations = {
@@ -72,7 +72,7 @@ export function NaturalGasProfile({ consumerName }: NaturalGasProfileProps) {
 
   const energyEquivalent = useMemo(() => {
     if (isNaN(numericUsage) || numericUsage < 0) return 0;
-    return (numericUsage * NG_LHV) / CONVERSION_FACTOR;
+    return (numericUsage * ASSUMPTIONS.NATURAL_GAS.LHV_NL_GAS_GRID_KWH_PER_NM3) / CONVERSION_FACTOR;
   }, [numericUsage]);
 
   useEffect(() => {
