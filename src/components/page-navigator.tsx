@@ -6,30 +6,22 @@ import { useLanguage } from "@/contexts/language-context";
 
 const pages = {
   en: [
-    { no: 1, name: "Introduction" },
-    { no: 2, name: "Energy Generation" },
-    { no: 3, name: "Electrolysis" },
-    { no: 4, name: "H₂ Storage" },
-    { no: 5, name: "H₂ Consumers" },
-    { no: 6, name: "Expenditures" },
-    { no: 7, name: "Subsidies" },
-    { no: 8, name: "Analysis" },
-    { no: 9, name: "Summary" },
+    { no: 1, name: "H2 consumer profile" },
+    { no: 2, name: "Calculations: Technology and Assets" },
+    { no: 3, name: "Calculations: Costs and Subsidy" },
+    { no: 4, name: "Social and Environmental Impact" },
+    { no: 5, name: "Quickscan Scenario Overview" },
   ],
   nl: [
-    { no: 1, name: "Introductie" },
-    { no: 2, name: "Energieopwekking" },
-    { no: 3, name: "Elektrolyse" },
-    { no: 4, name: "H₂-opslag" },
-    { no: 5, name: "H₂-verbruikers" },
-    { no: 6, name: "Uitgaven" },
-    { no: 7, name: "Subsidies" },
-    { no: 8, name: "Analyse" },
-    { no: 9, name: "Samenvatting" },
+    { no: 1, name: "H2-verbruikersprofiel" },
+    { no: 2, name: "Berekeningen: Technologie en Activa" },
+    { no: 3, name: "Berekeningen: Kosten en Subsidie" },
+    { no: 4, name: "Sociale en Milieu-impact" },
+    { no: 5, name: "Quickscan Scenario Overzicht" },
   ]
 };
 
-export function PageNavigator({ currentPage = 5 }: { currentPage?: number }) {
+export function PageNavigator({ currentPage = 1 }: { currentPage?: number }) {
   const { language } = useLanguage();
   const currentPages = pages[language];
 

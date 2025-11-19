@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <PageHeader />
-      <PageNavigator currentPage={5} />
+      <PageNavigator currentPage={1} />
       <main>
         <H2Consumers />
       </main>
