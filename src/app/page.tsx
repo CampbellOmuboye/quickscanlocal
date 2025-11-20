@@ -1,6 +1,7 @@
 import { PageHeader } from "@/components/page-header";
 import { PageNavigator } from "@/components/page-navigator";
 import { H2Consumers } from "@/components/h2-consumers";
+import { BottomNavigator } from "@/components/bottom-navigator";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <main>
         <H2Consumers />
       </main>
+      <BottomNavigator currentPage={1} />
     </div>
   );
 }
