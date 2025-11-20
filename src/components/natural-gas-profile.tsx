@@ -13,6 +13,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ASSUMPTIONS, CONVERSION_FACTOR } from "@/lib/constants";
 import { useLanguage } from "@/contexts/language-context";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 const translations = {
   en: {
@@ -32,6 +33,18 @@ const translations = {
     no: "No",
     oxygenUsage: "Usage",
     oxygenUsageUnit: "ton/year",
+    calculatedNeeds: "Calculated Needs",
+    hydrogen: "Hydrogen",
+    yearlyUsage: "Yearly Usage",
+    tonYear: "ton/year",
+    byVolume: "By volume",
+    ng: "Natural Gas",
+    ngYearlyUsage: "Yearly usage",
+    ngInKgYear: "in kg/year",
+    heat: "Heat",
+    possible: "Possible?",
+    demand: "Demand",
+    oxygen: "Oxygen",
   },
   nl: {
     usage: "Verbruik",
@@ -50,6 +63,18 @@ const translations = {
     no: "Nee",
     oxygenUsage: "Verbruik",
     oxygenUsageUnit: "ton/jaar",
+    calculatedNeeds: "Berekende Behoeften",
+    hydrogen: "Waterstof",
+    yearlyUsage: "Jaarlijks Verbruik",
+    tonYear: "ton/jaar",
+    byVolume: "Per volume",
+    ng: "Aardgas",
+    ngYearlyUsage: "Jaarlijks verbruik",
+    ngInKgYear: "in kg/jaar",
+    heat: "Warmte",
+    possible: "Mogelijk?",
+    demand: "Vraag",
+    oxygen: "Zuurstof",
   }
 }
 
@@ -59,7 +84,7 @@ interface NaturalGasProfileProps {
 
 export function NaturalGasProfile({ consumerName }: NaturalGasProfileProps) {
   const [usage, setUsage] = useState<number | string>(2000000);
-  const [replacementGoal, setReplacementGoal] = useState<number | string>("");
+  const [replacementGoal, setReplacementGoal] = useState<number | string>(50);
   const [heatUsage, setHeatUsage] = useState<number | string>(1800);
   const [heatType, setHeatType] = useState("LT");
   const [oxygenNeed, setOxygenNeed] = useState("no");
@@ -69,11 +94,53 @@ export function NaturalGasProfile({ consumerName }: NaturalGasProfileProps) {
   const t = translations[language];
 
   const numericUsage = Number(usage);
+  const numericReplacementGoal = Number(replacementGoal) || 0;
 
   const energyEquivalent = useMemo(() => {
     if (isNaN(numericUsage) || numericUsage < 0) return 0;
     return (numericUsage * ASSUMPTIONS.NATURAL_GAS.LHV_NL_GAS_GRID_KWH_PER_NM3) / CONVERSION_FACTOR;
   }, [numericUsage]);
+
+  const calculatedNeeds = useMemo(() => {
+    const energyToReplaceKwh = energyEquivalent * CONVERSION_FACTOR * (numericReplacementGoal / 100);
+    
+    // Hydrogen Calculations
+    const h2YearlyUsageKg = energyToReplaceKwh / ASSUMPTIONS.CHEMICAL_PROPERTIES.HYDROGEN.LHV_MASS_KWH_PER_KG;
+    const h2YearlyUsageTon = h2YearlyUsageKg / 1000;
+    const h2ByVolumeNm3 = h2YearlyUsageKg / ASSUMPTIONS.CHEMICAL_PROPERTIES.HYDROGEN.DENSITY_1_BAR_KG_PER_NM3;
+
+    // NG Calculations
+    const ngEnergyToKeepKwh = energyEquivalent * CONVERSION_FACTOR * (1 - (numericReplacementGoal / 100));
+    const ngYearlyUsageNm3 = ngEnergyToKeepKwh / ASSUMPTIONS.NATURAL_GAS.LHV_NL_GAS_GRID_KWH_PER_NM3;
+    const ngInKgYear = ngYearlyUsageNm3 * ASSUMPTIONS.NATURAL_GAS.DENSITY_KG_PER_NM3;
+
+    // Heat Calculations
+    const isHeatPossible = heatType === "LT" || heatType === "ZLT";
+    const heatDemand = isHeatPossible ? Number(heatUsage) : 0;
+
+    // Oxygen Calculations
+    const isOxygenPossible = oxygenNeed === "yes";
+    const oxygenDemand = isOxygenPossible ? Number(oxygenUsage) : 0;
+
+    return {
+      hydrogen: {
+        yearlyUsage: h2YearlyUsageTon,
+        byVolume: h2ByVolumeNm3,
+      },
+      ng: {
+        yearlyUsage: ngYearlyUsageNm3,
+        inKgYear: ngInKgYear,
+      },
+      heat: {
+        possible: isHeatPossible,
+        demand: heatDemand,
+      },
+      oxygen: {
+        possible: isOxygenPossible,
+        demand: oxygenDemand,
+      }
+    };
+  }, [energyEquivalent, numericReplacementGoal, heatType, heatUsage, oxygenNeed, oxygenUsage]);
 
   useEffect(() => {
     const state = {
@@ -203,6 +270,81 @@ export function NaturalGasProfile({ consumerName }: NaturalGasProfileProps) {
             </div>
           </div>
         )}
+      </div>
+
+      <div className="space-y-4 pt-4 border-t">
+        <h3 className="font-semibold text-base">{t.calculatedNeeds}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          {/* Hydrogen Card */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{t.hydrogen}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span>{t.yearlyUsage}:</span>
+                <span className="font-medium">{calculatedNeeds.hydrogen.yearlyUsage.toFixed(0)} {t.tonYear}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>{t.byVolume}:</span>
+                <span className="font-medium">{calculatedNeeds.hydrogen.byVolume.toLocaleString('en-US', {maximumFractionDigits: 0})} Nm³</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* NG Card */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{t.ng}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span>{t.ngYearlyUsage}:</span>
+                <span className="font-medium">{calculatedNeeds.ng.yearlyUsage.toLocaleString('en-US', {maximumFractionDigits: 0})} Nm³/year</span>
+              </div>
+              <div className="flex justify-between">
+                <span>{t.ngInKgYear}:</span>
+                <span className="font-medium">{calculatedNeeds.ng.inKgYear.toLocaleString('en-US', {maximumFractionDigits: 0})} kg/year</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Heat Card */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{t.heat}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span>{t.possible}:</span>
+                <span className="font-medium">{calculatedNeeds.heat.possible ? t.yes : t.no}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>{t.demand}:</span>
+                <span className="font-medium">{calculatedNeeds.heat.demand.toLocaleString('en-US', {maximumFractionDigits: 0})} MWh/year</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Oxygen Card */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{t.oxygen}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span>{t.possible}:</span>
+                <span className="font-medium">{calculatedNeeds.oxygen.possible ? t.yes : t.no}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>{t.demand}:</span>
+                <span className="font-medium">{calculatedNeeds.oxygen.demand.toLocaleString('en-US', {maximumFractionDigits: 0})} {t.tonYear}</span>
+              </div>
+            </CardContent>
+          </Card>
+
+        </div>
       </div>
 
     </div>
