@@ -50,7 +50,7 @@ export function GrayHydrogenProfile({ consumerName }: GrayHydrogenProfileProps) 
   const t = translations[language];
 
   const [usage, setUsage] = useState<number | string>(400000);
-  const [replacementGoal, setReplacementGoal] = useState<number | string>(20);
+  const [replacementGoal, setReplacementGoal] = useState<number | string>(70);
 
   const numericUsage = Number(usage) || 0;
   const numericReplacementGoal = Number(replacementGoal) || 0;
