@@ -55,7 +55,7 @@ export function ConsumerAccordion({ consumer, onProfileChange, onNameChange }: C
       case "Natural Gas":
         return <NaturalGasProfile consumerName={consumer.name} />;
       case "Gray Hydrogen":
-        return <GrayHydrogenProfile />;
+        return <GrayHydrogenProfile consumerName={consumer.name} />;
       default:
         return null;
     }

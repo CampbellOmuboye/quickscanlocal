@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLanguage } from "@/contexts/language-context";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,30 +10,47 @@ const translations = {
         yearUsage: "Year usage",
         usageUnit: "Nm³/year",
         replacementGoal: "Replacement Goal",
-        replacementGoalDesc: "of natural gas replaced by hydrogen"
+        replacementGoalDesc: "of gray hydrogen replaced by green hydrogen"
     },
     nl: {
         yearUsage: "Jaarlijks verbruik",
         usageUnit: "Nm³/jaar",
         replacementGoal: "Vervangingsdoel",
-        replacementGoalDesc: "van aardgas vervangen door waterstof"
+        replacementGoalDesc: "van grijze waterstof vervangen door groene waterstof"
     }
 }
 
-export function GrayHydrogenProfile() {
+interface GrayHydrogenProfileProps {
+  consumerName: string;
+}
+
+export function GrayHydrogenProfile({ consumerName }: GrayHydrogenProfileProps) {
   const { language } = useLanguage();
   const t = translations[language];
 
   const [usage, setUsage] = useState<number | string>(400000);
   const [replacementGoal, setReplacementGoal] = useState<number | string>(20);
 
+  useEffect(() => {
+    const state = {
+      page: 1,
+      consumer_profile: "Gray Hydrogen",
+      consumer_name: consumerName,
+      usage_nm3_per_year: Number(usage),
+      replacement_goal_percent: Number(replacementGoal),
+    };
+    // This console log demonstrates the state output as requested.
+    console.log(`State for ${consumerName}:`, JSON.stringify(state, null, 2));
+  }, [consumerName, usage, replacementGoal]);
+
+
   return (
     <div className="space-y-6 text-sm">
       <div className="space-y-2">
-        <Label htmlFor="gray-h2-usage">{t.yearUsage}</Label>
+        <Label htmlFor={`gray-h2-usage-${consumerName}`}>{t.yearUsage}</Label>
         <div className="relative">
           <Input
-            id="gray-h2-usage"
+            id={`gray-h2-usage-${consumerName}`}
             type="number"
             value={usage}
             onChange={(e) => setUsage(e.target.value)}
@@ -45,10 +62,10 @@ export function GrayHydrogenProfile() {
         </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="gray-h2-replacement-goal">{t.replacementGoal}</Label>
+        <Label htmlFor={`gray-h2-replacement-goal-${consumerName}`}>{t.replacementGoal}</Label>
         <div className="relative">
           <Input
-            id="gray-h2-replacement-goal"
+            id={`gray-h2-replacement-goal-${consumerName}`}
             type="number"
             value={replacementGoal}
             onChange={(e) => setReplacementGoal(e.target.value)}

@@ -77,7 +77,7 @@ export function NaturalGasProfile({ consumerName }: NaturalGasProfileProps) {
 
   useEffect(() => {
     const state = {
-      page: 5,
+      page: 1,
       consumer_profile: "Natural Gas",
       consumer_name: consumerName,
       usage_nm3_per_year: numericUsage,
