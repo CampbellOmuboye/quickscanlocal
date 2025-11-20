@@ -55,6 +55,7 @@ export function GrayHydrogenProfile({ consumerName }: GrayHydrogenProfileProps) 
   const numericReplacementGoal = Number(replacementGoal) || 0;
 
   const calculatedNeeds = useMemo(() => {
+    // This is the volume of green hydrogen needed to meet the replacement goal.
     const greenHydrogenDemandNm3 = numericUsage * (numericReplacementGoal / 100);
 
     // Green Hydrogen Calculations
