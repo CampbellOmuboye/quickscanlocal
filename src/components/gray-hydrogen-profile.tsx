@@ -17,10 +17,10 @@ const translations = {
         calculatedNeeds: "Calculated Green Hydrogen Needs",
         hydrogen: "Hydrogen",
         greenHydrogen: "Green Hydrogen",
+        grayHydrogen: "Gray Hydrogen",
         yearlyUsage: "Yearly Usage",
         tonYear: "ton/year",
         byVolume: "By volume",
-        grayHydrogen: "Gray Hydrogen",
         inKgYear: "in kg/year",
         nm3Year: "Nm³/year",
     },
@@ -32,10 +32,10 @@ const translations = {
         calculatedNeeds: "Berekende Groene Waterstofbehoefte",
         hydrogen: "Waterstof",
         greenHydrogen: "Groene Waterstof",
+        grayHydrogen: "Grijze Waterstof",
         yearlyUsage: "Jaarlijks Verbruik",
         tonYear: "ton/jaar",
         byVolume: "Per volume",
-        grayHydrogen: "Grijze Waterstof",
         inKgYear: "in kg/jaar",
         nm3Year: "Nm³/jaar",
     }
@@ -53,6 +53,7 @@ export function GrayHydrogenProfile({ consumerName }: GrayHydrogenProfileProps) 
   const [replacementGoal, setReplacementGoal] = useState<number | string>(70);
 
   const numericUsage = Number(usage) || 0;
+  const numericReplacementGoal = Number(replacementGoal) || 0;
 
   const calculatedNeeds = useMemo(() => {
     // Green Hydrogen Yearly usage in TONNES
@@ -61,13 +62,21 @@ export function GrayHydrogenProfile({ consumerName }: GrayHydrogenProfileProps) 
     // Green Hydrogen volume is just the usage input
     const greenHydrogenDemandNm3 = numericUsage;
 
+    // Gray Hydrogen Calculations
+    const grayH2YearlyUsageNm3 = numericUsage * (1 - (numericReplacementGoal / 100));
+    const grayH2InKgYear = grayH2YearlyUsageNm3 * ASSUMPTIONS.CHEMICAL_PROPERTIES.HYDROGEN.DENSITY_1_BAR_KG_PER_NM3;
+
     return {
       hydrogen: {
         yearlyUsage: h2YearlyUsageTon,
         byVolume: greenHydrogenDemandNm3,
+      },
+      grayHydrogen: {
+        yearlyUsage: grayH2YearlyUsageNm3,
+        inKg: grayH2InKgYear
       }
     };
-  }, [numericUsage]);
+  }, [numericUsage, numericReplacementGoal]);
 
   useEffect(() => {
     const state = {
@@ -108,7 +117,6 @@ export function GrayHydrogenProfile({ consumerName }: GrayHydrogenProfileProps) 
             value={replacementGoal}
             onChange={(e) => setReplacementGoal(e.target.value)}
             className="pr-10"
-            disabled // This field is no longer used in calculation, but kept for context.
           />
           <span className="absolute inset-y-0 right-3 flex items-center text-muted-foreground">
             %
@@ -134,6 +142,23 @@ export function GrayHydrogenProfile({ consumerName }: GrayHydrogenProfileProps) 
               <div className="flex justify-between">
                 <span>{t.byVolume}:</span>
                 <span className="font-medium">{calculatedNeeds.hydrogen.byVolume.toLocaleString('en-US', {maximumFractionDigits: 0})} Nm³</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Gray Hydrogen Card */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{t.grayHydrogen}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span>{t.yearlyUsage}:</span>
+                <span className="font-medium">{calculatedNeeds.grayHydrogen.yearlyUsage.toLocaleString('en-US', {maximumFractionDigits: 0})} {t.nm3Year}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>{t.inKgYear}:</span>
+                <span className="font-medium">{calculatedNeeds.grayHydrogen.inKg.toLocaleString('en-US', {maximumFractionDigits: 0})} kg/year</span>
               </div>
             </CardContent>
           </Card>
